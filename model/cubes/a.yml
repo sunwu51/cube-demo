@@ -1,0 +1,85 @@
+cubes:
+  - name: subscription
+    sql_table: workspace.default.subscription
+
+    measures:
+      - name: count
+        type: count
+
+    dimensions:
+      - name: status
+        sql: status
+        type: string
+      
+      - name: seller_id
+        sql: seller_id
+        type: string
+      
+      - name: billing_entity_id
+        sql: billing_entity_id
+        type: string
+
+  - name: mrr
+    sql_table: workspace.default.mrr_and_active_customers_30min
+
+    measures:
+      - name: mrr
+        sql: mrr
+        type: max
+    
+    dimensions:
+      - name: date
+        sql: date
+        type: time
+
+      - name: seller_id
+        sql: seller_id
+        type: string
+      
+      - name: billing_entity_id
+        sql: billing_entity_id
+        type: string
+  
+  - name: active_customers
+    sql_table: workspace.default.mrr_and_active_customers_30min
+
+    measures:
+      - name: active_customer_count
+        sql: active_customer_count
+        type: max
+
+    dimensions:
+      - name: date
+        sql: date
+        type: time
+
+      - name: seller_id
+        sql: seller_id
+        type: string
+      
+      - name: billing_entity_id
+        sql: billing_entity_id
+        type: string
+
+  - name: payment_success_rate
+    sql_table: workspace.default.payment_statistics_30min
+
+    measures:
+      - name: success_rate
+        sql: case when sum(success_count) = 0 then  0 else 100.0 * sum(success_count) / sum(total_count) end
+        type: number
+
+    dimensions:
+      - name: date
+        sql: date
+        type: time
+
+      - name: seller_id
+        sql: seller_id
+        type: string
+      
+      - name: billing_entity_id
+        sql: billing_entity_id
+        type: string
+
+  
